@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>웹앱 실습 모음</title>
+<style>
+  :root {
+    --bg: #f2f5f9; --card: #fff; --text: #1d2530; --muted: #657285;
+    --line: #dde3eb; --accent: #2f6fed; --accent-soft: #e8f0ff;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11161d; --card: #1a212b; --text: #e9eef5; --muted: #98a5b6;
+            --line: #2b3542; --accent: #6b9bff; --accent-soft: #1f2c44; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+
+  /* ===== 전체 레이아웃: 왼쪽 링크 목록 + 오른쪽 화면 ===== */
+  .shell { height: 100dvh; display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+  .side {
+    display: flex; flex-direction: column; gap: 14px; padding: 24px 18px;
+    background: var(--card); border-right: 1px solid var(--line); overflow-y: auto;
+  }
+  .side h1 { margin: 0; font-size: 1.3rem; }
+  .side > p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* ===== 앱 링크 카드 ===== */
+  .apps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .app { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .app:hover { border-color: var(--accent); }
+  .app .open {
+    display: flex; gap: 12px; align-items: flex-start;
+    color: var(--text); text-decoration: none;
+  }
+  .emoji {
+    flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+    border-radius: 12px; background: var(--bg); font-size: 1.4rem;
+  }
+  .app b { display: block; font-size: 0.98rem; }
+  .app small { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+  .app .newtab {
+    display: inline-block; margin: 10px 0 0 54px; font-size: 0.8rem;
+    color: var(--accent); text-decoration: none;
+  }
+  .app .newtab:hover { text-decoration: underline; }
+  .side footer { margin-top: auto; font-size: 0.75rem; color: var(--muted); }
+
+  /* ===== 오른쪽 화면: 링크를 누르면 이 iframe 안에 열림 (target="viewer") ===== */
+  .view { position: relative; min-width: 0; background: var(--bg); }
+  .view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ===== 모바일: 목록 위, 화면 아래 ===== */
+  @media (max-width: 760px) {
+    .shell { height: auto; grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 14px; }
+    .view { height: 85dvh; }
+    .side footer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <h1>웹앱 실습 모음</h1>
+    <p>앱 이름을 누르면 오른쪽 화면에 열립니다. 위치·지도 기능이 막히면 <b>새 탭으로 열기</b>를 누르세요.</p>
+
+    <ul class="apps">
+      <li class="app">
+        <a class="open" href="./Seoul_Navigation_Labs/Seoul_GoogleMaps_GPS_Navigation.html" target="viewer">
+          <span class="emoji">🗺️</span>
+          <span><b>서울 길찾기</b><small>Google Maps API와 GPS로 서울 안 경로를 찾는 앱</small></span>
+        </a>
+        <a class="newtab" href="./Seoul_Navigation_Labs/Seoul_GoogleMaps_GPS_Navigation.html" target="_blank" rel="noopener">↗ 새 탭으로 열기</a>
+      </li>
+
+      <li class="app">
+        <a class="open" href="./weather_step06/weather-app-integrated.html" target="viewer">
+          <span class="emoji">🌤️</span>
+          <span><b>지역별 날씨</b><small>Open-Meteo API로 현재 날씨와 시간별·7일 예보 조회</small></span>
+        </a>
+        <a class="newtab" href="./weather_step06/weather-app-integrated.html" target="_blank" rel="noopener">↗ 새 탭으로 열기</a>
+      </li>
+
+      <li class="app">
+        <a class="open" href="./경복궁앱/gyungbokgung.html" target="viewer">
+          <span class="emoji">🏯</span>
+          <span><b>경복궁 문화유산 탐방</b><small>jQuery Mobile로 만든 궁궐 소개·영상·음악·갤러리 앱</small></span>
+        </a>
+        <a class="newtab" href="./경복궁앱/gyungbokgung.html" target="_blank" rel="noopener">↗ 새 탭으로 열기</a>
+      </li>
+    </ul>
+
+    <footer>GitHub Pages 배포용 · 세 HTML 파일은 index.html과 같은 폴더에 둡니다.</footer>
+  </aside>
+
+  <main class="view">
+    <!-- name="viewer": 위 링크의 target="viewer"가 이 창을 가리킴 -->
+    <iframe name="viewer" title="앱 화면" src="./weather_step06/weather-app-integrated.html"
+            allow="geolocation; fullscreen; autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen></iframe>
+  </main>
+</div>
+</body>
+</html>
